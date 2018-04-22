@@ -2,11 +2,11 @@
 
 ----  
 
-[Experimental NGINX](https://github.com/ewsdocker/alpine-nginx/wiki/ewsdocker-NGINX-Experimental)  
+[Experimental NGINX](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-Experimental)  
 
 [Docker Tags](https://github.com/ewsdocker/alpine-nginx/wiki/Docker-Tags)  
 
-[pkgcache - a plug-in](https://github.com/EarthWalkSoftware/alpine-nginx/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)
+[pkgcache - a plug-in](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache)
 
 ----
 

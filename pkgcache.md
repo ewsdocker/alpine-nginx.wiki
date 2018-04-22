@@ -18,7 +18,7 @@ Refer to the following Docker documents:
 And to the following Docker Hub image descriptions:  
 
 - [NGINX](https://hub.docker.com/_/nginx/)  
-- [earthwalksoftware/alpine-nginx](https://hub.docker.com/r/earthwalksoftware/alpine-nginx/)  
+- [ewsdocker/alpine-nginx](https://hub.docker.com/r/ewsdocker/alpine-nginx/)  
 - [nimmis/alpine-micro](https://hub.docker.com/r/nimmis/alpine-micro/)  
 
 Additional reading:  
@@ -47,9 +47,9 @@ The _nimmis/alpine-micro_ image is used as a _pkgcache client_, providing read/w
 This exercise consists of the following steps:
 1. Create the **pkgnet** network bridge;
 2. Create the **pkgcache** Docker volume;
-3. Download the _earthwalksoftware/alpine-nginx_ and _nimmis/alpine-micro:3.6_ Docker images;
+3. Download the _ewsdocker/alpine-nginx_ and _nimmis/alpine-micro:edge_ Docker images;
 4. Create the **pkgnginx** container;
-5. Create the **pkgcli** container from _alpine-micro:3.6_;
+5. Create the **pkgcli** container from _nimmis/alpine-micro:edge_;
 6. Run tests;
 7. A real-life example.
 
@@ -58,7 +58,6 @@ This exercise consists of the following steps:
 ## Creating the pkgcache docker environment ##  
 
 #### Create a user-defined network bridge.
-(modified 2018-01-22).
 
 Enter the following command on the docker host console:  
 
@@ -99,17 +98,17 @@ Now it gets easier.
 ----
 
 ### Get the docker images ###
-Pull down the **earthwalksoftware/alpine-nginx** image from docker and re-tag it with a shorter name:  
+Pull down the **ewsdocker/alpine-nginx** image from docker and re-tag it with a shorter name:  
 
-    docker pull earthwalksoftware/alpine-nginx:latest
-    docker tag earthwalksoftware/alpine-nginx:latest alpine-nginx:latest
-    docker rmi earthwalksoftware/alpine-nginx:latest  
+    docker pull ewsdocker/alpine-nginx:edge
+    docker tag ewsdocker/alpine-nginx:edge alpine-nginx:edge
+    docker rmi ewsdocker/alpine-nginx:edge  
 
-Also, pull down the **nimmis/alpine-micro:3.7** image from docker and re-tag it with a shorter name:  
+Also, pull down the **nimmis/alpine-micro:edge** image from docker and re-tag it with a shorter name:  
 
-    docker pull nimmis/alpine-micro:3.7
-    docker tag nimmis/alpine-micro:3.7 alpine-micro:latest
-    docker rmi nimmis/alpine-micro:3.7  
+    docker pull nimmis/alpine-micro:edge
+    docker tag nimmis/alpine-micro:edge alpine-micro:edge
+    docker rmi nimmis/alpine-micro:edge  
 
 ----
 
@@ -124,7 +123,7 @@ Now, create an **alpine-micro** container with access to _pkgcache_ and the inte
                --mount source=pkgcache,target=/pkgcache \
                --network=pkgnet \
                --name=pkgcli \
-           alpine-micro:3.7 /bin/ash  
+           alpine-micro:edge /bin/ash  
 
 When the **#** prompt appears, you are connected to _pkgcache_ (the name given to **alpine-micro**) as _root_ and should be able to access the _pkgcache_ volume:  
 
@@ -139,7 +138,7 @@ Since this is the first access to the _pkgcache_, the cache should be empty.
                --mount source=pkgcache,target=/usr/share/nginx/html \
                --network=pkgnet \
                --name=pkgnginx \
-           alpine-nginx  
+           alpine-nginx:edge  
 
 Checking the docker run schedule should show a running **alpine-nginx** named _pkgnginx_  
 
@@ -176,7 +175,7 @@ The **NGINX** server in an **Alpine Linux** container has a very small footprint
 
 We will develop a method of deploying _pkgcache_ in a real project.  
 
-During the Docker build of the _earthwalksoftware/debian-libreoffice_, it is necessary to download a rather large tarball from the _Libre Office_ download site.  One of the requirements of the _debian-libreoffice_ project is to download the file directly from the _Libre Office_ servers during the Docker build, so this file must be re-loaded for each test of the build.  
+During the Docker build of the _ewsdocker/debian-libreoffice_, it is necessary to download a rather large tarball from the _Libre Office_ download site.  One of the requirements of the _debian-libreoffice_ project is to download the file directly from the _Libre Office_ servers during the Docker build, so this file must be re-loaded for each test of the build.  
 
 During the container development, In order to reduce the overall network load on both the _Libre Office_ servers and the local Internet link, the file will be downloaded once to the local Docker host _pkgcache_, then built by transferring the cached-file to the Docker build process.
 
@@ -184,35 +183,35 @@ During the container development, In order to reduce the overall network load on
 
 #### Parsing the URL ####
 
-The source for LibreOffice 5.4.4 for Debian 9 is available from the _Libre Office_ download site:  
+The source for LibreOffice 6.0.3 for Debian 9 is available from the _Libre Office_ download site:  
 
-http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
+http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64/LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz  
 
 We can break the URL up into 2 fields:  
 
 - **OPKG**  
-This is the package name, **LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz** and appears at the end of the URL.  
+This is the package name, **LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz** and appears at the end of the URL.  
 
 - **OHOST**  
-This is everything before the package name in the URL: **http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64**  
+This is everything before the package name in the URL: **http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64**  
 
 We also need the name of the installation directory in the tar file.
 
 - **ODIR**  
-This is the installation directory, **LibreOffice_5.4.4.2_Linux_x86-64_deb**.  It can be determined at the _LibreOffice_ download site, or from inspecting the tar file (tar -t): it occurs between **libreoffice** and **DEBS** in the installation directory path.  
+This is the installation directory, **LibreOffice_6.0.3.2_Linux_x86-64_deb**.  It can be determined at the _LibreOffice_ download site, or from inspecting the tar file (tar -t): it occurs between **libreoffice** and **DEBS** in the installation directory path.  
 
 In the **released** Docker image source, the "plug-in" is disabled, and the needed resource will download directly from the original source site _during_ the build, using the settings determined above.  
 
-In the **development** Dockerfile, the "plug-in" is enabled, and the needed resource will download from the _pkgcache_.  In this case, the url is **http://pkgnginx/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz**, and the breakdown of the URL is the same as above, except for the **OHOST** setting:  
+In the **development** Dockerfile, the "plug-in" is enabled, and the needed resource will download from the _pkgcache_.  In this case, the url is **http://pkgnginx/LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz**, and the breakdown of the URL is the same as above, except for the **OHOST** setting:  
 
 - **OPKG**  
-**LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz**  
+**LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz**  
 
 - **OHOST**  
 **http://pkgnginx**  
 
 - **ODIR**  
-**LibreOffice_5.4.4.2_Linux_x86-64_deb**  
+**LibreOffice_6.0.3.2_Linux_x86-64_deb**  
 
 ____
 
@@ -220,11 +219,11 @@ ____
 
 This is a segment of the **released** Docker image source script for _earthwalksoftware/debian-libreoffice_:  
 
-    ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
+    ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64
     #ENV OHOST=http://pkgnginx
 
-    ENV OPKG=LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz
-    ENV ODIR=LibreOffice_5.4.4_Linux_x86-64_deb
+    ENV OPKG=LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz
+    ENV ODIR=LibreOffice_6.0.3_Linux_x86-64_deb
 
     ENV OURL=${OHOST}/${OPKG}
 
@@ -235,7 +234,7 @@ This is a segment of the **released** Docker image source script for _earthwalks
 
 Change the comment character as shown below for the **development** Dockerfile script:  
 
-    #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64
+    #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64
     ENV OHOST=http://pkgnginx  
 
 ----  
@@ -247,7 +246,7 @@ Change the comment character as shown below for the **development** Dockerfile s
 
 ----
 
-    wget http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/5.4.4/deb/x86_64/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz -O  /pkgcache/LibreOffice_5.4.4_Linux_x86-64_deb.tar.gz  
+    wget http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64/LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz -O  /pkgcache/LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz  
 
 ____
 
@@ -256,7 +255,7 @@ ____
 5. Run the Docker build (for the example above):
 ____  
 
-    docker build --network=pkgnet -t LibreOffice:5.4.4 .
+    docker build --network=pkgnet -t LibreOffice:6.0.3 .
 
 ____  
 6. (optional) Stop and remove _pkgnginx_.  

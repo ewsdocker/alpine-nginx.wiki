@@ -12,11 +12,11 @@ The **ewsdocker/alpine-nginx** docker image is based on the latest _NGINX_ mainl
 
 The following **ewsdocker Wiki** pages are available:
 
-  - #### [ewsdocker NGINX Experimental](https://github.com/ewsdocker/alpine-nginx/wiki/EarthWalkSoftware-NGINX-Experimental)
-    + Based on the latest NGINX mainline version (edge) in an Alpine Linux edge docker image.
+  - #### [NGINX Experimental](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-Experimental)
+    + Based on the latest NGINX mainline version (edge) in a nimmis/alpine-micro docker image.
   - #### [Docker Tags](https://github.com/ewsdocker/alpine-nginx/wiki/Docker-Tags)
     + An explanation of the relationship between the Tags, Alpine Linux version and NGINX version.
-  - #### [pkgcache](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache----a-simple-%22plug-in%22-for-Docker-build)  
+  - #### [pkgcache](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache)  
     + A simple package server to provide an easy method for injecting non-repository packages into a Docker build process
   - #### [NGINX License](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-License)  
     + The NGINX license.

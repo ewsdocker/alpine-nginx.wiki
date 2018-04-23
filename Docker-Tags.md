@@ -8,7 +8,7 @@ The following table shows the relationship between the current **Docker Tag** _n
   <thead>
     <tr>
       <th>Tag</th>
-      <th>Alpine</th>
+      <th>nimmis/alpine-micro</th>
       <th>NGINX</th>
     </tr>
   </thead>
@@ -16,6 +16,19 @@ The following table shows the relationship between the current **Docker Tag** _n
     <tr>
       <td>edge</td>
       <td>edge</td>
+      <td>1.13.12</td>
+    </tr>
+    <tr>
+      <td>0.0.2</td>
+      <td>edge</td>
+      <td>1.13.12</td>
+    </tr>
+    <tr>
+      <td colspan=3>&nbsp;</td>
+    </tr>
+    <tr>
+      <td>stable</td>
+      <td>3.7</td>
       <td>1.13.8</td>
     </tr>
     <tr>
@@ -24,14 +37,9 @@ The following table shows the relationship between the current **Docker Tag** _n
       <td>1.13.8</td>
     </tr>
     <tr>
-      <td>1.0.1</td>
+      <td>0.0.1</td>
       <td>3.7</td>
       <td>1.13.8</td>
-    </tr>
-    <tr>
-      <td>1.0.0</td>
-      <td>3.6</td>
-      <td>1.13.7</td>
     </tr>
   </tbody>
 </table>  

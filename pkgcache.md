@@ -183,35 +183,35 @@ During the container development, In order to reduce the overall network load on
 
 #### Parsing the URL ####
 
-The source for LibreOffice 6.0.3 for Debian 9 is available from the _Libre Office_ download site:  
+The source for LibreOffice 6.1.0 for Debian 9 is available from the _Libre Office_ download site:  
 
-http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64/LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz  
+http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.1.0/deb/x86_64/LibreOffice_6.1.0_Linux_x86-64_deb.tar.gz  
 
 We can break the URL up into 2 fields:  
 
 - **OPKG**  
-This is the package name, **LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz** and appears at the end of the URL.  
+This is the package name, **LibreOffice_6.1.0_Linux_x86-64_deb.tar.gz** and appears at the end of the URL.  
 
 - **OHOST**  
-This is everything before the package name in the URL: **http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64**  
+This is everything before the package name in the URL: **http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.1.0/deb/x86_64**  
 
 We also need the name of the installation directory in the tar file.
 
 - **ODIR**  
-This is the installation directory, **LibreOffice_6.0.3.2_Linux_x86-64_deb**.  It can be determined at the _LibreOffice_ download site, or from inspecting the tar file (tar -t): it occurs between **libreoffice** and **DEBS** in the installation directory path.  
+This is the installation directory, **LibreOffice_6.1.0.3_Linux_x86-64_deb**.  It can be determined at the _LibreOffice_ download site, or from inspecting the tar file (tar -t): it occurs between **libreoffice** and **DEBS** in the installation directory path.  
 
 In the **released** Docker image source, the "plug-in" is disabled, and the needed resource will download directly from the original source site _during_ the build, using the settings determined above.  
 
-In the **development** Dockerfile, the "plug-in" is enabled, and the needed resource will download from the _pkgcache_.  In this case, the url is **http://pkgnginx/LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz**, and the breakdown of the URL is the same as above, except for the **OHOST** setting:  
+In the **development** Dockerfile, the "plug-in" is enabled, and the needed resource will download from the _pkgcache_.  In this case, the url is **http://pkgnginx/LibreOffice_6.1.0_Linux_x86-64_deb.tar.gz**, and the breakdown of the URL is the same as above, except for the **OHOST** setting:  
 
 - **OPKG**  
-**LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz**  
+**LibreOffice_6.1.0_Linux_x86-64_deb.tar.gz**  
 
 - **OHOST**  
 **http://pkgnginx**  
 
 - **ODIR**  
-**LibreOffice_6.0.3.2_Linux_x86-64_deb**  
+**LibreOffice_6.1.0.3_Linux_x86-64_deb**  
 
 ____
 
@@ -219,11 +219,11 @@ ____
 
 This is a segment of the **released** Docker image source script for _earthwalksoftware/debian-libreoffice_:  
 
-    ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64
+    ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.1.0/deb/x86_64
     #ENV OHOST=http://pkgnginx
 
-    ENV OPKG=LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz
-    ENV ODIR=LibreOffice_6.0.3_Linux_x86-64_deb
+    ENV OPKG=LibreOffice_6.1.0_Linux_x86-64_deb.tar.gz
+    ENV ODIR=LibreOffice_6.1.0_Linux_x86-64_deb
 
     ENV OURL=${OHOST}/${OPKG}
 
@@ -234,7 +234,7 @@ This is a segment of the **released** Docker image source script for _earthwalks
 
 Change the comment character as shown below for the **development** Dockerfile script:  
 
-    #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64
+    #ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.1.0/deb/x86_64
     ENV OHOST=http://pkgnginx  
 
 ----  
@@ -246,7 +246,7 @@ Change the comment character as shown below for the **development** Dockerfile s
 
 ----
 
-    wget http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.0.3/deb/x86_64/LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz -O  /pkgcache/LibreOffice_6.0.3_Linux_x86-64_deb.tar.gz  
+    wget http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.1.0/deb/x86_64/LibreOffice_6.1.0_Linux_x86-64_deb.tar.gz -O  /pkgcache/LibreOffice_6.1.0_Linux_x86-64_deb.tar.gz  
 
 ____
 
@@ -255,7 +255,7 @@ ____
 5. Run the Docker build (for the example above):
 ____  
 
-    docker build --network=pkgnet -t LibreOffice:6.0.3 .
+    docker build --network=pkgnet -t LibreOffice:6.1.0 .
 
 ____  
 6. (optional) Stop and remove _pkgnginx_.  

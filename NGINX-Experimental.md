@@ -44,10 +44,10 @@ Below are presented two examples of the many ways to download, create and start 
 
 <u><b>Docker Volume.</b></u>  
 <ul>
-This is the easiest procedure to understand, and perfect for personal use.  It uses the _volume_ option to map the <i>NGINX</i> html folder in the <b>alpine-nginx</b> container to a <b>Docker host</b> folder to be used for the <i>NGINX</i> html folder.  
+This is the easiest procedure to understand, and perfect for personal use.  It uses the <i>volume</i> option to map the <i>NGINX</i> html folder in the <b>alpine-nginx</b> container to a <b>Docker host</b> folder to be used for the <i>NGINX</i> html folder.  
 <br><br>  
 In this example, the <b>.local/shared/nginx-html</b> folder (in the calling user's home directory) will contain the html documents to serve.  HTML data (Web Pages) to be served should be added to the <i>nginx-html</i> folder.  
-
+<br>
 Execute the following <i>docker run</i> command to download the image, create a service container and start the service on port 80:
 </ul>
 
@@ -76,7 +76,7 @@ This example uses the <i>mount</i> option to mount a <b>Docker</b> volume to be 
 
     docker volume create nginx-html  
 
-HTML data (Web Pages) to be served should be added to the <i>nginx-htm</i> volume, starting in the /, or root, directory.  
+HTML data (Web Pages) to be served should be added to the <i>nginx-html</i> volume, starting in the /, or root, directory.  
 
 Execute the following <i>docker run</i> command to download the image, create a service container and start the service on port 80:
 

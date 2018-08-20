@@ -1,6 +1,6 @@
-### ewsdocker/alpine-nginx - Bleeding-edge NGINX for Bleeding-edge Alpine Linux  
+### ewsdocker/alpine-nginx
 
-----  
+**Bleeding-edge NGINX for Alpine Linux** 
 
 The **ewsdocker/alpine-nginx** docker image is based on the latest _NGINX_ mainline (_edge_) version in an  _Alpine Linux_ edge docker image.  
 
@@ -12,15 +12,15 @@ The **ewsdocker/alpine-nginx** docker image is based on the latest _NGINX_ mainl
 
 The following **ewsdocker Wiki** pages are available:
 
-  - #### [NGINX Experimental](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-Experimental)
+  - [NGINX Experimental](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-Experimental)
     + Based on the latest NGINX mainline version (edge) in a nimmis/alpine-micro docker image.
-  - #### [Docker Tags](https://github.com/ewsdocker/alpine-nginx/wiki/Docker-Tags)
-    + An explanation of the relationship between the Tags, Alpine Linux version and NGINX version.
-  - #### [pkgcache](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache)  
+  - [Docker Tags](https://github.com/ewsdocker/alpine-nginx/wiki/Docker-Tags)
+    + A table showing the relationship between the Tags, Alpine Linux version and NGINX version.
+  - [pkgcache](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache)  
     + A simple package server to provide an easy method for injecting non-repository packages into a Docker build process
-  - #### [NGINX License](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-License)  
+  - [NGINX License](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-License)  
     + The NGINX license.  
 
 ______   
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  alpine-nginx](https://github.com/ewsdocker/alpine-nginx/wiki/alpine-nginx)  
+[NEXT&nbsp;&nbsp;==>  Experimental NGINX](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-Experimental)  
     

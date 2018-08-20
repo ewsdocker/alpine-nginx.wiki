@@ -14,4 +14,4 @@ ____
 
 [NGINX License](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-License)  
 [alpine-nginx License](https://github.com/ewsdocker/alpine-nginx/wiki/License)  
-
+____  

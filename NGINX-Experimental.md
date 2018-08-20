@@ -1,4 +1,4 @@
-## ewsdocker/alpine-nginx  
+### ewsdocker/alpine-nginx:0.0.3  
 
 The **ewsdocker/alpine-nginx** docker image is based on the latest _NGINX_ mainline version (_edge_) in an  _Alpine Linux_ edge docker image.  
 
@@ -34,51 +34,90 @@ This repository contains only the latest **mainline version of Alpine Linux NGIN
 
 Why?  **NGINX** in **Alpine Linux** is a very small image, under 18 MB, yet is powerful enough to easily serve static web sites.  
 
-It's fun finding new uses for this little server.  Check out this twisted use: [pkgcache](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache)  
+Check out this **Docker** training session using **NGINX** as a dedicated web server: [pkgcache](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache)  
 
 ----  
 
-#### Running NGINX ####  
+#### Installing ewsdocker/alpine-nginx  
 
-Official documentation for the **NGINX** image is available from [NGINX, Inc. on Docker Hub](https://hub.docker.com/_/nginx/).  
+Below are presented two examples of the many ways to download, create and start the service container.  Both examples have strengths and weaknesses.  
 
-**Note**: When using the instructions, replace the container name **nginx** with **ewsdocker/alpine-nginx**
+<dl>
+ <dt>Docker Volume</dt>  
+   <dd>This is the easiest procedure to understand.  It uses the _volume_ option to map the <i>NGINX</i> html folder in the <b>alpine-nginx</b> container to a <b>Docker host</b> folder to be used for the <i>NGINX</i> html folder.</dl>  
 
-------
-### The name's too long
-So, give it a shorter name, such as **alpine-nginx**.
+ <dt>Docker Mount</dt>  
+  <dd>This procedure uses the <i>mount</i> option of the <i>docker run</i> command to map a <b>Docker Volume</b> on the <b>Docker Host</b> to the <b>alpine-nginx</b> <i>NGINX</i> html folder.  
+  
+  It requires creation of a <b>Docker Volume</b>, which adds to the complexity. However, two benefits are <ol><li>the volume can be safely shared with other docker containers, and</li><li>the volume is a <b>Docker</b> volume and not a <i>user's</i> folder.</li></ol></dd>
+</dl>
 
-Pull the image down to the local docker host:  
+In both approaches, the image will be 
+- pulled from Docker Hub (if it is not already present), 
+- built into a web service container (if it is not already created), and 
+- started on **port 80**.  
 
-    docker pull ewsdocker/alpine-nginx:edge  
+____  
 
-Tag the new image with a shorter name (e.g. - **alpine-nginx:edge**):  
+**Docker Volume.**
+  
+In this example, the **.local/shared/nginx-html** folder (in the calling user's home directory) will contain the html documents to serve.  HTML data (Web Pages) to be served should be added to the _nginx-html_ folder.  
 
-    docker tag ewsdocker/alpine-nginx:latest alpine-nginx:edge  
+Execute the following _docker run_ command to download the image, create a service container and start the service on port 80:
 
-Remove the original image tag:  
+    docker run -d \
+               --restart unless-stopped \
+               -v ${HOME}/.local/shared/nginx-html:/usr/share/nginx/html \
+               -p 80:80 \
+               --name=alpine-nginx-0.0.3 \
+           ewsdocker/alpine-nginx:0.0.3  
+____  
+  
+**Docker Mount.**
+  
+This procedure uses the _mount_ option to mount a **Docker** volume to be used for the _NGINX_ html folder.  
 
-    docker rmi ewsdocker/alpine-nginx:edge  
+ + Check for existence of the **nginx-html** volume:  
+    
+    docker volume inspect nginx-html
+    
+ + If the response is **Error: No such volume: nginx-html**, create the volume:
 
-View docker images  
+    docker volume create nginx-html  
 
-    docker images  
+HTML data (Web Pages) to be served should be added to the _nginx-html_ volume, starting in the /, or root, directory.  
 
-The **alpine-nginx:latest** image is now located on the local docker host.  The image may be accessed as **alpine-nginx**
+Execute the following _docker run_ command to download the image, create a service container and start the service on port 80:
 
-----  
+    docker run -d \
+               --restart unless-stopped \
+               --mount source=nginx-html,target=/usr/share/nginx/html \
+               -p 80:80 \
+               --name=alpine-nginx-0.0.3 \
+           ewsdocker/alpine-nginx:0.0.3  
+____  
+  
+**Visit the [ewsdocker/alpine-nginx](https://github.com/ewsdocker/alpine-nginx/wiki) Wiki for complete documentation.**  
+____  
 
-#### A unique use for the alpine-nginx server  
+**Copyright © 2018. EarthWalk Software.**  
+**Licensed under the GNU General Public License, GPL-3.0-or-later.**  
 
-To see a unique use of the **alpine-nginx** server, visit this article on the _ewsdocker/alpine-nginx wiki_: [pkgcache](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache)
+This file is part of **ewsdocker/alpine-nginx**.  
 
-----  
+**ewsdocker/alpine-nginx** is free software: you can redistribute 
+it and/or modify it under the terms of the GNU General Public License 
+as published by the Free Software Foundation, either version 3 of the 
+License, or (at your option) any later version.  
 
-#### License ####  
+**ewsdocker/alpine-nginx** is distributed in the hope that it will 
+be useful, but WITHOUT ANY WARRANTY; without even the implied warranty 
+of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.  
 
-The **ewsdocker/alpine-nginx** is controlled by the **NGINX License**, available at https://hub.docker.com/_/nginx/  
+You should have received a copy of the GNU General Public License
+along with **ewsdocker/alpine-nginx**.  If not, see 
+<http://www.gnu.org/licenses/>.  
+____  
 
-A copy of the License is available inside the running container as a text file in the root directory: **/License**. and in the docker source.
-
-______   
 [Home&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/alpine-nginx/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Docker Tags](https://github.com/ewsdocker/alpine-nginx/wiki/Docker-Tags)  

@@ -38,23 +38,9 @@ Check out this **Docker** training session using **NGINX** as a dedicated web se
 
 ----  
 
-#### Installing ewsdocker/alpine-nginx  
+### Installing ewsdocker/alpine-nginx  
 
 Below are presented two examples of the many ways to download, create and start the service container.  Both examples have strengths and weaknesses.  
-
-<dl>
- <dt>Docker Volume</dt>  
-   <dd>This is the easiest procedure to understand.  It uses the _volume_ option to map the <i>NGINX</i> html folder in the <b>alpine-nginx</b> container to a <b>Docker host</b> folder to be used for the <i>NGINX</i> html folder.</dd>  
-<br>
- <dt>Docker Mount</dt>  
-  <dd>This procedure uses the <i>mount</i> option of the <i>docker run</i> command to map a <b>Docker Volume</b> on the <b>Docker Host</b> to the <b>alpine-nginx</b> <i>NGINX</i> html folder.  It requires the creation of a <b>Docker Volume</b>, which adds (slightly) to the complexity. However, two benefits are <br>
-  <ol><li>the volume can be safely shared with other docker containers, and</li><li>the volume is a <b>Docker</b> volume and not a <i>user's</i> folder.</li></ol></dd>
-</dl>
-
-In both approaches, the image will be 
-- pulled from Docker Hub (if it is not already present), 
-- built into a web service container (if it is not already created), and 
-- started on **port 80**.  
 
 <u><b>Docker Volume.</b></u>  
 <ul>

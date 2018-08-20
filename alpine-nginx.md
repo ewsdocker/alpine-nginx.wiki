@@ -20,3 +20,6 @@ The following **ewsdocker Wiki** pages are available:
     + A simple package server to provide an easy method for injecting non-repository packages into a Docker build process
   - #### [NGINX License](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-License)  
     + The NGINX license.
+
+______   
+[Home&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/alpine-nginx/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Docker Tags](https://github.com/ewsdocker/alpine-nginx/wiki/Docker-Tags)  

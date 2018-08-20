@@ -260,3 +260,5 @@ ____
 ____  
 6. (optional) Stop and remove _pkgnginx_.  
 
+______   
+[Docker Tags&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/alpine-nginx/wiki/Docker-Tags)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Home](https://github.com/ewsdocker/alpine-nginx/wiki/)  

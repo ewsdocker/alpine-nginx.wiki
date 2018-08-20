@@ -7,41 +7,46 @@ The following table shows the relationship between the current **Docker Tag** _n
 <table>
   <thead>
     <tr>
-      <th>Tag</th>
-      <th>nimmis/alpine-micro</th>
-      <th>NGINX</th>
+      <th>Docker Tag</th>
+      <th>Git Version</th>
+      <th>Alpine Linux</th>
+      <th>NGINX Version</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>edge</td>
-      <td>edge</td>
-      <td>1.13.12</td>
+      <th>edge</th>
+      <th>0.0.4</th>
+      <th>3.8</th>
+      <th>1.15.2</th>
     </tr>
     <tr>
-      <td>0.0.2</td>
-      <td>edge</td>
-      <td>1.13.12</td>
+      <th>latest</th>
+      <th>0.0.3</th>
+      <th>3.8</th>
+      <th>1.15.2</th>
+    </tr>
+    <tr><td colspan=3>&nbsp;</td></tr>
+    <tr>
+      <th>0.0.3</th>
+      <th>0.0.3</th>
+      <th>3.8</th>
+      <th>1.15.2</th>
     </tr>
     <tr>
-      <td colspan=3>&nbsp;</td>
+      <th>0.0.2</th>
+      <th>0.0.2</th>
+      <th>3.7</th>
+      <th>1.13.12</th>
     </tr>
     <tr>
-      <td>stable</td>
-      <td>3.7</td>
-      <td>1.13.8</td>
-    </tr>
-    <tr>
-      <td>latest</td>
-      <td>3.7</td>
-      <td>1.13.8</td>
-    </tr>
-    <tr>
-      <td>0.0.1</td>
-      <td>3.7</td>
-      <td>1.13.8</td>
+      <th>0.0.1</th>
+      <th>0.0.1</th>
+      <th>3.7</th>
+      <th>1.13.8</th>
     </tr>
   </tbody>
 </table>  
 
-**NOTE**:  The GitHub **Master** branch is the source for the Docker **edge** tag.
+______   
+[NGINX-Experimental&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/alpine-nginx/wiki/NGINX-Experimental)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  pkgcache](https://github.com/ewsdocker/alpine-nginx/wiki/pkgcache)  

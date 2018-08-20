@@ -44,12 +44,11 @@ Below are presented two examples of the many ways to download, create and start 
 
 <dl>
  <dt>Docker Volume</dt>  
-   <dd>This is the easiest procedure to understand.  It uses the _volume_ option to map the <i>NGINX</i> html folder in the <b>alpine-nginx</b> container to a <b>Docker host</b> folder to be used for the <i>NGINX</i> html folder.</dl>  
-
+   <dd>This is the easiest procedure to understand.  It uses the _volume_ option to map the <i>NGINX</i> html folder in the <b>alpine-nginx</b> container to a <b>Docker host</b> folder to be used for the <i>NGINX</i> html folder.</dd>  
+<br>
  <dt>Docker Mount</dt>  
-  <dd>This procedure uses the <i>mount</i> option of the <i>docker run</i> command to map a <b>Docker Volume</b> on the <b>Docker Host</b> to the <b>alpine-nginx</b> <i>NGINX</i> html folder.  
-  
-  It requires creation of a <b>Docker Volume</b>, which adds to the complexity. However, two benefits are <ol><li>the volume can be safely shared with other docker containers, and</li><li>the volume is a <b>Docker</b> volume and not a <i>user's</i> folder.</li></ol></dd>
+  <dd>This procedure uses the <i>mount</i> option of the <i>docker run</i> command to map a <b>Docker Volume</b> on the <b>Docker Host</b> to the <b>alpine-nginx</b> <i>NGINX</i> html folder.  It requires the creation of a <b>Docker Volume</b>, which adds (slightly) to the complexity. However, two benefits are <br>
+  <ol><li>the volume can be safely shared with other docker containers, and</li><li>the volume is a <b>Docker</b> volume and not a <i>user's</i> folder.</li></ol></dd>
 </dl>
 
 In both approaches, the image will be 
@@ -57,13 +56,14 @@ In both approaches, the image will be
 - built into a web service container (if it is not already created), and 
 - started on **port 80**.  
 
-____  
+<u><b>Docker Volume.</b></u>  
+<ul>
+This is the easiest procedure to understand, and perfect for personal use.  It uses the _volume_ option to map the <i>NGINX</i> html folder in the <b>alpine-nginx</b> container to a <b>Docker host</b> folder to be used for the <i>NGINX</i> html folder.  
+<br><br>  
+In this example, the <b>.local/shared/nginx-html</b> folder (in the calling user's home directory) will contain the html documents to serve.  HTML data (Web Pages) to be served should be added to the <i>nginx-html</i> folder.  
 
-**Docker Volume.**
-  
-In this example, the **.local/shared/nginx-html** folder (in the calling user's home directory) will contain the html documents to serve.  HTML data (Web Pages) to be served should be added to the _nginx-html_ folder.  
-
-Execute the following _docker run_ command to download the image, create a service container and start the service on port 80:
+Execute the following <i>docker run</i> command to download the image, create a service container and start the service on port 80:
+</ul>
 
     docker run -d \
                --restart unless-stopped \
@@ -71,23 +71,28 @@ Execute the following _docker run_ command to download the image, create a servi
                -p 80:80 \
                --name=alpine-nginx-0.0.3 \
            ewsdocker/alpine-nginx:0.0.3  
-____  
-  
-**Docker Mount.**
-  
-This procedure uses the _mount_ option to mount a **Docker** volume to be used for the _NGINX_ html folder.  
 
- + Check for existence of the **nginx-html** volume:  
+  
+<u><b>Docker Mount.</b></u>  
+<ul>  
+This procedure uses the <i>mount</i> option of the <i>docker run</i> command to map a <b>Docker Volume</b> on the <b>Docker Host</b> to the <b>alpine-nginx</b> <i>NGINX</i> html folder.  It requires the creation of a <b>Docker Volume</b>, which adds (slightly) to the complexity. 
+
+However, two benefits are 
+
+<ol><li>the volume can be safely shared with other docker containers, and</li><li>the volume is a <b>Docker</b> volume and not a <i>user's</i> folder.</li></ol>
+
+This example uses the <i>mount</i> option to mount a <b>Docker</b> volume to be used for the <i>NGINX</i> html folder.  
+<ol><li>Check for existence of the <b>nginx-html</b> volume:  
     
-    docker volume inspect nginx-html
-    
- + If the response is **Error: No such volume: nginx-html**, create the volume:
+    docker volume inspect nginx-html  
+
+</li><li>If the response is <b>Error: No such volume: nginx-html</b>, create the volume:
 
     docker volume create nginx-html  
 
-HTML data (Web Pages) to be served should be added to the _nginx-html_ volume, starting in the /, or root, directory.  
+HTML data (Web Pages) to be served should be added to the <i>nginx-htm</i> volume, starting in the /, or root, directory.  
 
-Execute the following _docker run_ command to download the image, create a service container and start the service on port 80:
+Execute the following <i>docker run</i> command to download the image, create a service container and start the service on port 80:
 
     docker run -d \
                --restart unless-stopped \
@@ -95,29 +100,9 @@ Execute the following _docker run_ command to download the image, create a servi
                -p 80:80 \
                --name=alpine-nginx-0.0.3 \
            ewsdocker/alpine-nginx:0.0.3  
-____  
-  
-**Visit the [ewsdocker/alpine-nginx](https://github.com/ewsdocker/alpine-nginx/wiki) Wiki for complete documentation.**  
-____  
+</li></ol>
+</ul>
 
-**Copyright © 2018. EarthWalk Software.**  
-**Licensed under the GNU General Public License, GPL-3.0-or-later.**  
-
-This file is part of **ewsdocker/alpine-nginx**.  
-
-**ewsdocker/alpine-nginx** is free software: you can redistribute 
-it and/or modify it under the terms of the GNU General Public License 
-as published by the Free Software Foundation, either version 3 of the 
-License, or (at your option) any later version.  
-
-**ewsdocker/alpine-nginx** is distributed in the hope that it will 
-be useful, but WITHOUT ANY WARRANTY; without even the implied warranty 
-of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.  
-
-You should have received a copy of the GNU General Public License
-along with **ewsdocker/alpine-nginx**.  If not, see 
-<http://www.gnu.org/licenses/>.  
 ____  
 
 [Home&nbsp;&nbsp;<==&nbsp;&nbsp;BACK](https://github.com/ewsdocker/alpine-nginx/wiki)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[NEXT&nbsp;&nbsp;==>  Docker Tags](https://github.com/ewsdocker/alpine-nginx/wiki/Docker-Tags)  

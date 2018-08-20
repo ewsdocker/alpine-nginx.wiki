@@ -1,4 +1,4 @@
-### ewsdocker/alpine-nginx
+### ewsdocker/alpine-nginx:0.0.3
 
 **Bleeding-edge NGINX for Alpine Linux** 
 

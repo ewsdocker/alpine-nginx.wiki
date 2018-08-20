@@ -217,7 +217,7 @@ ____
 
 #### Sample Segment ####  
 
-This is a segment of the **released** Docker image source script for _earthwalksoftware/debian-libreoffice_:  
+This is a segment of the **released** Docker image source script for _ewsdocker/debian-libreoffice_:  
 
     ENV OHOST=http://mirror.switch.ch/ftp/mirror/tdf/libreoffice/stable/6.1.0/deb/x86_64
     #ENV OHOST=http://pkgnginx

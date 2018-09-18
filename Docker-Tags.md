@@ -15,14 +15,20 @@ The following table shows the relationship between the current **Docker Tag** _n
   </thead>
   <tbody>
     <tr>
-      <th>edge</th>
-      <th>0.0.4</th>
+      <th>dev</th>
+      <th>3.8.1</th>
       <th>3.8</th>
       <th>1.15.2</th>
     </tr>
     <tr>
       <th>latest</th>
-      <th>0.0.3</th>
+      <th>3.8.0</th>
+      <th>3.8</th>
+      <th>1.15.2</th>
+    </tr>
+    <tr>
+      <th>3.8.0</th>
+      <th>3.8.0</th>
       <th>3.8</th>
       <th>1.15.2</th>
     </tr>

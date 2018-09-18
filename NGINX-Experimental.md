@@ -1,4 +1,4 @@
-### ewsdocker/alpine-nginx:0.0.3  
+### ewsdocker/alpine-nginx:3.8.0  
 
 The **ewsdocker/alpine-nginx** docker image is based on the latest _NGINX_ mainline version (_edge_) in an  _Alpine Linux_ edge docker image.  
 
@@ -55,8 +55,8 @@ Execute the following <i>docker run</i> command to download the image, create a 
                --restart unless-stopped \
                -v ${HOME}/.local/shared/nginx-html:/usr/share/nginx/html \
                -p 80:80 \
-               --name=alpine-nginx-0.0.3 \
-           ewsdocker/alpine-nginx:0.0.3  
+               --name=alpine-nginx-3.8.0 \
+           ewsdocker/alpine-nginx:3.8.0  
 
   
 <u><b>Docker Mount.</b></u>  
@@ -84,8 +84,8 @@ Execute the following <i>docker run</i> command to download the image, create a 
                --restart unless-stopped \
                --mount source=nginx-html,target=/usr/share/nginx/html \
                -p 80:80 \
-               --name=alpine-nginx-0.0.3 \
-           ewsdocker/alpine-nginx:0.0.3  
+               --name=alpine-nginx-3.8.0 \
+           ewsdocker/alpine-nginx:3.8.0  
 </li></ol>
 </ul>
 

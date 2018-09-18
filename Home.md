@@ -45,10 +45,9 @@ along with **ewsdocker/alpine-nginx**.  If not, see
 
 ____  
 
-<b>NGINX<br>  
-Copyright (C) 2011-2016 Nginx, Inc.<br>  
+<b>NGINX  
+Copyright (C) 2011-2016 Nginx, Inc.  
 All rights reserved.</b>  
-<br>  
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions

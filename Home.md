@@ -1,4 +1,4 @@
-### ewsdocker/alpine-nginx:3.8.0
+### ewsdocker/alpine-nginx:3.10.0
 
 **Bleeding-edge NGINX for Alpine Linux** 
 
@@ -24,7 +24,7 @@ The following **ewsdocker Wiki** pages are available:
 ____  
   
 **ewsdocker/alpine-nginx**  
-**Copyright © 2018. EarthWalk Software.**  
+**Copyright © 2018, 2020. EarthWalk Software.**  
 **Licensed under the GNU General Public License, GPL-3.0-or-later.**  
 
 This file is part of **ewsdocker/alpine-nginx**.  
